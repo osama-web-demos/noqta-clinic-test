@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
-app = FastAPI(title="Noqta Clinic Test")
+app = FastAPI()
 
-@app.get("/", response_class=HTMLResponse)
-def 
+@app.get("/")
+def home():
+      return HTMLResponse("<h1 dir=rtl>نظام العيادات شغال</h1>")
+
+@app.get("/health")
+def health():
+      return {"ok": True}
